@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — Celebration &amp; Wishes</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #040714;
+      --bg-mid: #0b1128;
+      --bg-bot: #160f2b;
+      --accent-1: #f7d774;
+      --accent-2: #e5a93c;
+      --accent-3: #ff6b8b;
+      --glow: rgba(247, 215, 116, 0.35);
+      --glass-bg: rgba(15, 22, 46, 0.58);
+      --glass-border: rgba(247, 215, 116, 0.22);
+    }
+
+    body[data-theme="aurora"] {
+      --bg-top: #030b14;
+      --bg-mid: #071e2e;
+      --bg-bot: #0c1630;
+      --accent-1: #6ef3d6;
+      --accent-2: #38bdf8;
+      --accent-3: #c084fc;
+      --glow: rgba(110, 243, 214, 0.32);
+      --glass-bg: rgba(8, 26, 42, 0.58);
+      --glass-border: rgba(110, 243, 214, 0.24);
+    }
+
+    body[data-theme="velvet"] {
+      --bg-top: #100514;
+      --bg-mid: #220b24;
+      --bg-bot: #150922;
+      --accent-1: #fda4af;
+      --accent-2: #f43f5e;
+      --accent-3: #fbbf24;
+      --glow: rgba(253, 164, 175, 0.34);
+      --glass-bg: rgba(34, 12, 38, 0.58);
+      --glass-border: rgba(253, 164, 175, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, var(--bg-mid) 0%, var(--bg-top) 55%, var(--bg-bot) 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.7s ease;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      cursor: crosshair;
+    }
+
+    .app-layer {
+      position: relative;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .interactive {
+      pointer-events: auto;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: border-color 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--accent-1);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent-1) 42%, var(--accent-2) 75%, var(--accent-3) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
+      color: #0b0f1e;
+      font-weight: 600;
+      box-shadow: 0 8px 28px var(--glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 36px var(--glow);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--accent-1);
+      transform: translateY(-1px);
+    }
+
+    .year-glow {
+      text-shadow: 0 0 40px var(--glow), 0 0 90px rgba(255, 255, 255, 0.12);
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .countdown-box {
+      background: rgba(7, 11, 26, 0.72);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .lantern {
+      position: fixed;
+      bottom: -80px;
+      z-index: 5;
+      pointer-events: none;
+      animation: riseLantern linear forwards;
+    }
+
+    @keyframes riseLantern {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.85);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(-55vh) translateX(22px) scale(1);
+      }
+      90% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(-18px) scale(0.75);
+        opacity: 0;
+      }
+    }
+
+    .fortune-card-inner {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fortune-pulse {
+      animation: pulseOrb 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseOrb {
+      0%, 100% { box-shadow: 0 0 24px var(--glow), inset 0 0 18px rgba(255, 255, 255, 0.25); }
+      50% { box-shadow: 0 0 48px var(--glow), inset 0 0 28px rgba(255, 255, 255, 0.4); }
+    }
+
+    .toast-enter {
+      animation: slideUpFade 0.3s ease forwards;
+    }
+
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    .theme-dot.active {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+      transform: scale(1.12);
+    }
+
+    .midnight-overlay {
+      background: radial-gradient(circle at center, rgba(16, 20, 48, 0.92) 0%, rgba(4, 7, 20, 0.96) 100%);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body data-theme="gold">
+  <!-- Interactive Fireworks & Starfield Canvas -->
+  <canvas id="fireworksCanvas" aria-label="Interactive New Year 2027 fireworks sky"></canvas>
+
+  <!-- Floating Sky Lantern Container -->
+  <div id="lanternLayer" aria-hidden="true"></div>
+
+  <!-- Midnight Countdown Simulation Modal -->
+  <div id="midnightOverlay" class="fixed inset-0 z-50 hidden items-center justify-center midnight-overlay p-6 interactive">
+    <div class="text-center max-w-lg mx-auto">
+      <p id="midnightSub" class="uppercase tracking-[0.35em] text-xs sm:text-sm text-amber-300/90 mb-4 font-semibold">Counting Down to 2027</p>
+      <div id="midnightNumber" class="font-display text-8xl sm:text-9xl font-extrabold gold-gradient-text leading-none mb-6">5</div>
+      <p id="midnightCaption" class="text-slate-300 text-base sm:text-lg mb-8">Get ready to welcome a brand new chapter...</p>
+      <button id="closeMidnightBtn" type="button" class="btn-ghost px-5 py-2.5 rounded-full text-sm font-medium inline-flex items-center gap-2">
+        <i data-lucide="x" class="w-4 h-4"></i>
+        Close Preview
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Layer -->
+  <div class="app-layer min-h-screen flex flex-col">
+    <!-- Top Floating Navigation Bar -->
+    <header class="sticky top-0 z-30 px-4 pt-3 sm:px-6 interactive">
+      <nav class="max-w-6xl mx-auto glass-card rounded-full px-4 py-2.5 flex items-center justify-between gap-2">
+        <a href="#top" class="flex items-center gap-2 font-display font-bold text-base sm:text-lg tracking-wide shrink-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_12px_#f7d774]"></span>
+          <span class="gold-gradient-text">2027</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-6 text-sm text-slate-300 font-medium">
+          <a href="#lanterns" class="hover:text-white transition-colors">Wishing Wall</a>
+          <a href="#fortune" class="hover:text-white transition-colors">2027 Fortune</a>
+          <a href="#goals" class="hover:text-white transition-colors">Intentions</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Theme Switcher -->
+          <div class="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full px-2.5 py-1.5" role="group" aria-label="Color theme">
+            <button type="button" data-set-theme="gold" title="Champagne Gold" aria-label="Champagne Gold theme" class="theme-dot active w-4 h-4 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-200 transition-transform"></button>
+            <button type="button" data-set-theme="aurora" title="Aurora Midnight" aria-label="Aurora Midnight theme" class="theme-dot w-4 h-4 rounded-full bg-gradient-to-tr from-sky-400 to-teal-300 transition-transform"></button>
+            <button type="button" data-set-theme="velvet" title="Rose Velvet" aria-label="Rose Velvet theme" class="theme-dot w-4 h-4 rounded-full bg-gradient-to-tr from-rose-500 to-pink-200 transition-transform"></button>
+          </div>
+
+          <!-- Sound Toggle -->
+          <button id="soundToggleBtn" type="button" class="btn-ghost p-2 rounded-full" title="Toggle celebration sound" aria-label="Toggle celebration sound" aria-pressed="false">
+            <i id="soundIcon" data-lucide="volume-x" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Grand Finale Button -->
+          <button id="finaleBtn" type="button" class="btn-primary px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm inline-flex items-center gap-1.5 shrink-0">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Fireworks</span>
+            <span class="sm:hidden">Launch</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main id="top" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 space-y-20">
+      <section class="text-center pt-4 sm:pt-8">
+        <!-- Personalized Recipient Pill -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-medium text-amber-200 mb-6 interactive">
+          <i data-lucide="party-popper" class="w-4 h-4"></i>
+          <span id="heroRecipientBadge">Warm New Year Wishes for You &amp; Yours</span>
+        </div>
+
+        <p class="uppercase tracking-[0.3em] text-xs sm:text-sm text-slate-300/90 font-medium mb-2">
+          Cheers to New Beginnings
+        </p>
+
+        <h1 class="font-display font-extrabold tracking-tight leading-none mb-4">
+          <span class="block text-3xl sm:text-5xl md:text-6xl text-white/95 mb-2">Happy New Year</span>
+          <span class="block text-7xl sm:text-8xl md:text-[9.5rem] gold-gradient-text year-glow select-none">2027</span>
+        </h1>
+
+        <p id="heroMessage" class="max-w-2xl mx-auto text-slate-200/90 text-base sm:text-lg leading-relaxed mb-8 px-2">
+          May 2027 bring you bold adventures, quiet moments of joy, unstoppable growth, and memories worth keeping forever.
+        </p>
+
+        <!-- Live Countdown Card -->
+        <div class="max-w-2xl mx-auto glass-card rounded-3xl p-5 sm:p-7 mb-8 interactive">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span id="countdownStatusLabel" class="text-xs uppercase tracking-[0.22em] text-slate-300 font-semibold flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Countdown to 2027
+            </span>
+            <button id="previewMidnightBtn" type="button" class="text-xs font-medium text-amber-300 hover:text-amber-200 underline underline-offset-4 transition-colors">
+              Preview Midnight Finale
+            </button>
+          </div>
+
+          <div id="countdownGrid" class="grid grid-cols-4 gap-2.5 sm:gap-4">
+            <div class="countdown-box rounded-2xl py-3.5 sm:py-5 px-2">
+              <div id="cdDays" class="font-display text-2xl sm:text-4xl md:text-5xl font-bold gold-gradient-text tabular-nums">00</div>
+              <div class="text-[11px] sm:text-xs uppercase tracking-widest text-slate-400 mt-1">Days</div>
+            </div>
+            <div class="countdown-box rounded-2xl py-3.5 sm:py-5 px-2">
+              <div id="cdHours" class="font-display text-2xl sm:text-4xl md:text-5xl font-bold gold-gradient-text tabular-nums">00</div>
+              <div class="text-[11px] sm:text-xs uppercase tracking-widest text-slate-400 mt-1">Hours</div>
+            </div>
+            <div class="countdown-box rounded-2xl py-3.5 sm:py-5 px-2">
+              <div id="cdMinutes" class="font-display text-2xl sm:text-4xl md:text-5xl font-bold gold-gradient-text tabular-nums">00</div>
+              <div class="text-[11px] sm:text-xs uppercase tracking-widest text-slate-400 mt-1">Mins</div>
+            </div>
+            <div class="countdown-box rounded-2xl py-3.5 sm:py-5 px-2">
+              <div id="cdSeconds" class="font-display text-2xl sm:text-4xl md:text-5xl font-bold gold-gradient-text tabular-nums">00</div>
+              <div class="text-[11px] sm:text-xs uppercase tracking-widest text-slate-400 mt-1">Secs</div>
+            </div>
+          </div>
+
+          <div id="arrivedBanner" class="hidden py-4">
+            <p class="font-display text-2xl sm:text-3xl font-bold gold-gradient-text mb-1">2027 Has Officially Arrived!</p>
+            <p class="text-sm text-slate-300">Tap anywhere on the night sky to light up the celebration.</p>
+          </div>
+        </div>
+
+        <!-- Primary Hero Actions -->
+        <div class="flex flex-wrap items-center justify-center gap-3 interactive">
+          <button id="sharePageBtn" type="button" class="btn-primary px-6 py-3 rounded-full text-sm sm:text-base inline-flex items-center gap-2">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+            Share Celebration Link
+          </button>
+          <a href="#lanterns" class="btn-ghost px-6 py-3 rounded-full text-sm sm:text-base inline-flex items-center gap-2">
+            <i data-lucide="flame" class="w-4 h-4"></i>
+            Release a 2027 Lantern
+          </a>
+        </div>
+
+        <p class="mt-6 text-xs text-slate-400 flex items-center justify-center gap-1.5">
+          <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-amber-300/80"></i>
+          Tip: Click or tap anywhere in the open sky to launch fireworks
+        </p>
+      </section>
+
+      <!-- SKY LANTERN WISHING WALL -->
+      <section id="lanterns" class="scroll-mt-24 interactive">
+        <div class="text-center mb-8">
+          <span class="text-xs uppercase tracking-[0.25em] text-amber-300/90 font-semibold">Light Up The Sky</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">2027 Sky Lantern Wishing Wall</h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto">
+            Write a wish or dream for 2027 and release a glowing lantern into the night sky.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 sm:p-8 mb-6">
+          <form id="lanternForm" class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <input id="wishAuthor" type="text" maxlength="28" placeholder="Your name (optional)" class="md:col-span-3 rounded-xl bg-slate-950/60 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-300" />
+            <input id="wishText" type="text" maxlength="140" required placeholder="My wish for 2027 is..." class="md:col-span-5 rounded-xl bg-slate-950/60 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-300" />
+            <select id="wishTag" aria-label="Wish category" class="md:col-span-2 rounded-xl bg-slate-950/80 border border-white/15 px-3 py-3 text-sm text-slate-200 focus:outline-none focus:border-amber-300">
+              <option value="Dream">Dream</option>
+              <option value="Travel">Travel</option>
+              <option value="Career">Career</option>
+              <option value="Health">Health</option>
+              <option value="Love">Love</option>
+            </select>
+            <button type="submit" class="md:col-span-2 btn-primary rounded-xl px-4 py-3 text-sm inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="flame" class="w-4 h-4"></i>
+              Release
+            </button>
+          </form>
+        </div>
+
+        <div id="wishesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- TWO-COLUMN INTERACTIVE EXTRAS: FORTUNE + 2027 INTENTIONS -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 interactive">
+        <!-- 2027 Fortune Oracle -->
+        <div id="fortune" class="scroll-mt-24 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between text-center">
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-amber-300/90 font-semibold">Your 2027 Forecast</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1 mb-2">Reveal Your 2027 Fortune</h2>
+            <p class="text-slate-300 text-sm mb-6">Tap the glowing orb to uncover your power word, lucky number, and 2027 vibe.</p>
+          </div>
+
+          <div class="my-2 flex flex-col items-center">
+            <button id="fortuneOrbBtn" type="button" class="fortune-pulse w-28 h-28 rounded-full bg-gradient-to-br from-amber-200/30 via-amber-400/20 to-rose-500/30 border border-amber-200/40 flex flex-col items-center justify-center text-amber-200 hover:scale-105 transition-transform mb-6">
+              <i data-lucide="sparkles" class="w-8 h-8 mb-1"></i>
+              <span class="text-[11px] uppercase tracking-widest font-semibold">Tap Orb</span>
+            </button>
+
+            <div id="fortuneResult" class="w-full rounded-2xl bg-slate-950/55 border border-white/10 p-5 min-h-[136px] flex flex-col justify-center">
+              <p class="text-xs uppercase tracking-widest text-amber-300 font-semibold mb-1" id="fortuneWord">Power Word: Momentum</p>
+              <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-3" id="fortuneText">
+                A bold leap you take early in 2027 will open doors you haven't even imagined yet.
+              </p>
+              <div class="flex items-center justify-center gap-4 text-xs text-slate-400">
+                <span id="fortuneColor">Lucky Shade: Champagne Gold</span>
+                <span>&bull;</span>
+                <span id="fortuneNum">Lucky Number: 27</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2027 Intentions & Resolution Tracker -->
+        <div id="goals" class="scroll-mt-24 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs uppercase tracking-[0.25em] text-amber-300/90 font-semibold">Make It Count</span>
+              <span id="goalProgressText" class="text-xs font-semibold text-amber-200">0 / 4 Chosen</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold mb-2">2027 Intentions Board</h2>
+            <p class="text-slate-300 text-sm mb-4">Commit to your favorite resolutions or add your own personal goals for the year.</p>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden mb-5">
+              <div id="goalProgressBar" class="h-full rounded-full bg-gradient-to-r from-amber-300 to-rose-400 transition-all duration-500" style="width: 0%"></div>
+            </div>
+
+            <!-- Add Goal Form -->
+            <form id="goalForm" class="flex gap-2 mb-4">
+              <input id="goalInput" type="text" maxlength="80" placeholder="Add a 2027 goal..." class="flex-1 rounded-xl bg-slate-950/60 border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-300" />
+              <button type="submit" class="btn-ghost px-4 py-2.5 rounded-xl text-sm font-medium shrink-0 inline-flex items-center gap-1">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                Add
+              </button>
+            </form>
+
+            <ul id="goalsList" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-8 px-4 text-center text-xs sm:text-sm text-slate-400 interactive">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p>Crafted with sparkles for <span class="text-amber-200 font-medium">New Year 2027</span>.</p>
+        <div class="flex items-center gap-4">
+          <button id="footerFinaleBtn" type="button" class="text-amber-300 hover:text-amber-200 transition-colors font-medium">Launch Grand Finale</button>
+          <span>&bull;</span>
+          <a href="#top" class="hover:text-white transition-colors">Back to Top</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden glass-card px-5 py-3 rounded-full text-sm font-medium text-white shadow-2xl border-amber-300/40"></div>
+
+  <script>
+    (() => {
+      // ==========================================
+      // 1. STATE & CONSTANTS
+      // ==========================================
+      const FORTUNES = [
+        { word: "Momentum", text: "A bold leap you take early in 2027 will open doors you haven't even imagined yet.", color: "Champagne Gold", num: 27 },
+        { word: "Serendipity", text: "An unexpected conversation this spring will spark one of the best friendships or projects of your year.", color: "Aurora Teal", num: 11 },
+        { word: "Clarity", text: "Everything that felt blurry in 2026 snaps into sharp focus — trust your instincts and move forward.", color: "Starlight Silver", num: 7 },
+        { word: "Abundance", text: "Your consistent quiet effort finally compounds in 2027. Prepare to celebrate big milestones.", color: "Emerald Glow", num: 19 },
+        { word: "Wanderlust", text: "A memorable journey to a place you have long dreamed of is written in your 2027 stars.", color: "Sunset Coral", num: 3 },
+        { word: "Radiance", text: "Your energy attracts the right people and opportunities effortlessly — stay authentic and shine.", color: "Rose Quartz", num: 9 }
+      ];
+
+      const DEFAULT_WALL_WISHES = [
+        { id: "w1", author: "Aarav", tag: "Travel", text: "Watch the sunrise from a mountain peak I've never visited before.", likes: 12, liked: false },
+        { id: "w2", author: "Maya", tag: "Career", text: "Launch my own creative side project and help people around the world.", likes: 19, liked: false },
+        { id: "w3", author: "Liam", tag: "Health", text: "Run my first half-marathon and stay consistent with morning walks.", likes: 9, liked: false }
+      ];
+
+      const DEFAULT_GOALS = [
+        { id: "g1", text: "Take a memorable trip with friends or family", done: false },
+        { id: "g2", text: "Learn a brand-new skill or hobby from scratch", done: false },
+        { id: "g3", text: "Prioritize sleep, movement, and mental peace", done: false },
+        { id: "g4", text: "Write down one gratitude moment every week", done: false }
+      ];
+
+      const THEME_PALETTES = {
+        gold: ["#f7d774", "#ff6b8b", "#ffffff", "#fbbf24", "#5ce1e6"],
+        aurora: ["#6ef3d6", "#38bdf8", "#c084fc", "#ffffff", "#a7f3d0"],
+        velvet: ["#fda4af", "#f43f5e", "#fbbf24", "#ffffff", "#e879f9"]
+      };
+
+      let currentTheme = "gold";
+      let soundEnabled = false;
+      let audioCtx = null;
+      let midnightTimer = null;
+      let wallWishes = loadStorage("ny2027_wishes", DEFAULT_WALL_WISHES);
+      let goals = loadStorage("ny2027_goals", DEFAULT_GOALS);
+
+      function loadStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : structuredClone(fallback);
+        } catch {
+          return JSON.parse(JSON.stringify(fallback));
+        }
+      }
+
+      function saveStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+          // Ignore storage restrictions in sandboxed environments
+        }
+      }
+
+      // ==========================================
+      // 2. TOAST NOTIFICATION
+      // ==========================================
+      let toastTimeout = null;
+      function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.remove("hidden");
+        toast.classList.remove("toast-enter");
+        void toast.offsetWidth;
+        toast.classList.add("toast-enter");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add("hidden");
+        }, 3000);
+      }
+
+      // ==========================================
+      // 3. WEB AUDIO SYNTHESIZED CELEBRATION SOUNDS
+      // ==========================================
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) audioCtx = new AudioContextClass();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playFireworkPop() {
+        if (!soundEnabled) return;
+        ensureAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        // Soft filtered noise burst for firework crackle
+        const bufferSize = Math.floor(audioCtx.sampleRate * 0.22);
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.22));
+        }
+
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(600 + Math.random() * 900, now);
+        filter.Q.value = 1.2;
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start(now);
+      }
+
+      function playSparkleChime() {
+        if (!soundEnabled) return;
+        ensureAudio();
+        if (!audioCtx) return;
+
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        const now = audioCtx.currentTime;
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+          gain.gain.linearRampToValueAtTime(0.08, now + idx * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.45);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.48);
+        });
+      }
+
+      // ==========================================
+      // 4. INTERACTIVE FIREWORKS & STARFIELD CANVAS
+      // ==========================================
+      const canvas = document.getElementById("fireworksCanvas");
+      const ctx = canvas.getContext("2d");
+      let cw = window.innerWidth;
+      let ch = window.innerHeight;
+      let stars = [];
+      let rockets = [];
+      let particles = [];
+      let animId = null;
+
+      function resizeCanvas() {
+        cw = window.innerWidth;
+        ch = window.innerHeight;
+        canvas.width = cw;
+        canvas.height = ch;
+        initStars();
+      }
+
+      function initStars() {
+        const count = Math.min(130, Math.floor((cw * ch) / 11000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          r: Math.random() * 1.6 + 0.4,
+          alpha: Math.random() * 0.8 + 0.2,
+          speed: Math.random() * 0.02 + 0.005,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function launchRocket(targetX, targetY) {
+        const startX = cw * (0.2 + Math.random() * 0.6);
+        const startY = ch + 10;
+        const tx = targetX ?? cw * (0.15 + Math.random() * 0.7);
+        const ty = targetY ?? ch * (0.12 + Math.random() * 0.4);
+        const palette = THEME_PALETTES[currentTheme];
+        const color = palette[Math.floor(Math.random() * palette.length)];
+
+        rockets.push({
+          x: startX,
+          y: startY,
+          tx,
+          ty,
+          vx: (tx - startX) / 28,
+          vy: (ty - startY) / 28,
+          color,
+          trail: []
+        });
+      }
+
+      function explode(x, y, primaryColor) {
+        playFireworkPop();
+        const palette = THEME_PALETTES[currentTheme];
+        const count = 48 + Math.floor(Math.random() * 32);
+        const ringMode = Math.random() < 0.28;
+
+        for (let i = 0; i < count; i++) {
+          const angle = ringMode
+            ? (i / count) * Math.PI * 2
+            : Math.random() * Math.PI * 2;
+          const speed = ringMode
+            ? 3.4 + Math.random() * 0.8
+            : Math.random() * 5.2 + 1.2;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.014 + Math.random() * 0.014,
+            color: Math.random() < 0.7 ? primaryColor : palette[Math.floor(Math.random() * palette.length)],
+            size: Math.random() * 2.4 + 1.1
+          });
+        }
+      }
+
+      function triggerGrandFinale() {
+        playSparkleChime();
+        for (let i = 0; i < 8; i++) {
+          setTimeout(() => {
+            launchRocket(
+              cw * (0.12 + Math.random() * 0.76),
+              ch * (0.14 + Math.random() * 0.36)
+            );
+          }, i * 210);
+        }
+        if (typeof confetti === "function") {
+          const colors = THEME_PALETTES[currentTheme];
+          confetti({
+            particleCount: 85,
+            spread: 75,
+            origin: { y: 0.65 },
+            colors
+          });
+        }
+      }
+
+      let frameTick = 0;
+      function animateSky() {
+        frameTick++;
+        // Clear with slight trail fade
+        ctx.fillStyle = "rgba(4, 7, 20, 0.24)";
+        ctx.fillRect(0, 0, cw, ch);
+
+        // Draw twinkling stars
+        for (const s of stars) {
+          const twinkle = 0.45 + 0.55 * Math.sin(frameTick * s.speed + s.phase);
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${(s.alpha * twinkle).toFixed(2)})`;
+          ctx.fill();
+        }
+
+        // Occasional ambient firework
+        if (frameTick % 125 === 0 && rockets.length < 4) {
+          launchRocket();
+        }
+
+        // Update rockets
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.trail.push({ x: r.x, y: r.y });
+          if (r.trail.length > 8) r.trail.shift();
+
+          r.x += r.vx;
+          r.y += r.vy;
+
+          for (let t = 0; t < r.trail.length; t++) {
+            const pt = r.trail[t];
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 1.8 * ((t + 1) / r.trail.length), 0, Math.PI * 2);
+            ctx.fillStyle = r.color;
+            ctx.fill();
+          }
+
+          const dist = Math.hypot(r.tx - r.x, r.ty - r.y);
+          if (dist < 18 || r.y <= r.ty) {
+            explode(r.x, r.y, r.color);
+            rockets.splice(i, 1);
+          }
+        }
+
+        // Update particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vx *= 0.985;
+          p.vy = p.vy * 0.985 + 0.055;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        animId = requestAnimationFrame(animateSky);
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        launchRocket(e.clientX, e.clientY);
+      });
+
+      // ==========================================
+      // 5. LIVE COUNTDOWN TO JAN 1, 2027
+      // ==========================================
+      const target2027 = new Date(2027, 0, 1, 0, 0, 0).getTime();
+      let celebratedArrival = false;
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = target2027 - now;
+
+        const grid = document.getElementById("countdownGrid");
+        const arrived = document.getElementById("arrivedBanner");
+        const statusLabel = document.getElementById("countdownStatusLabel");
+
+        if (diff <= 0) {
+          grid.classList.add("hidden");
+          arrived.classList.remove("hidden");
+          statusLabel.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span> Happy New Year 2027!`;
+          if (!celebratedArrival) {
+            celebratedArrival = true;
+            triggerGrandFinale();
+          }
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("cdMinutes").textContent = String(mins).padStart(2, "0");
+        document.getElementById("cdSeconds").textContent = String(secs).padStart(2, "0");
+      }
+
+      // Midnight Simulation Preview
+      function startMidnightPreview() {
+        const overlay = document.getElementById("midnightOverlay");
+        const numEl = document.getElementById("midnightNumber");
+        const subEl = document.getElementById("midnightSub");
+        const capEl = document.getElementById("midnightCaption");
+
+        overlay.classList.remove("hidden");
+        overlay.classList.add("flex");
+        clearInterval(midnightTimer);
+
+        let count = 5;
+        subEl.textContent = "Counting Down to 2027";
+        numEl.textContent = String(count);
+        capEl.textContent = "Get ready to welcome a brand new chapter...";
+
+        midnightTimer = setInterval(() => {
+          count--;
+          if (count > 0) {
+            numEl.textContent = String(count);
+            playFireworkPop();
+          } else {
+            clearInterval(midnightTimer);
+            subEl.textContent = "Welcome to the New Year";
+            numEl.textContent = "2027!";
+            capEl.textContent = "Happy New Year! Wishing you joy, health, and wonder.";
+            triggerGrandFinale();
+            setTimeout(() => {
+              overlay.classList.add("hidden");
+              overlay.classList.remove("flex");
+            }, 2600);
+          }
+        }, 900);
+      }
+
+      document.getElementById("previewMidnightBtn").addEventListener("click", startMidnightPreview);
+      document.getElementById("closeMidnightBtn").addEventListener("click", () => {
+        clearInterval(midnightTimer);
+        const overlay = document.getElementById("midnightOverlay");
+        overlay.classList.add("hidden");
+        overlay.classList.remove("flex");
+      });
+
+      // ==========================================
+      // 6. UNIVERSAL SHARE LINK
+      // ==========================================
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } catch {
+          // Ignore
+        }
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      }
+
+      document.getElementById("sharePageBtn").addEventListener("click", () => {
+        const shareUrl = window.location.href.split("?")[0].split("#")[0];
+        copyTextToClipboard(shareUrl).then(() => {
+          showToast("Celebration link copied! Share it with anyone.");
+        });
+      });
+
+      // ==========================================
+      // 7. SKY LANTERNS & WISHING WALL
+      // ==========================================
+      function spawnFloatingLantern(label) {
+        const layer = document.getElementById("lanternLayer");
+        const el = document.createElement("div");
+        el.className = "lantern flex flex-col items-center";
+        const leftPct = 10 + Math.random() * 80;
+        const duration = 9 + Math.random() * 5;
+        el.style.left = `${leftPct}%`;
+        el.style.animationDuration = `${duration}s`;
+
+        el.innerHTML = `
+          <div class="w-11 h-14 rounded-t-2xl rounded-b-lg bg-gradient-to-b from-amber-200 via-amber-400 to-orange-500 shadow-[0_0_28px_rgba(251,191,36,0.85)] border border-yellow-100/70 flex items-end justify-center pb-1.5">
+            <div class="w-3 h-3 rounded-full bg-white/90 blur-[1px]"></div>
+          </div>
+          <span class="mt-1 px-2 py-0.5 rounded-full bg-slate-950/75 text-[10px] text-amber-200 whitespace-nowrap max-w-[140px] truncate border border-amber-300/25"></span>
+        `;
+        el.querySelector("span").textContent = label;
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), duration * 1000 + 200);
+      }
+
+      function renderWishes() {
+        const grid = document.getElementById("wishesGrid");
+        grid.innerHTML = "";
+
+        wallWishes.forEach((wish) => {
+          const card = document.createElement("article");
+          card.className = "glass-card rounded-2xl p-5 flex flex-col justify-between gap-4";
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full bg-amber-300/15 text-amber-200 border border-amber-300/25"></span>
+                <span class="text-xs text-slate-400 font-medium"></span>
+              </div>
+              <p class="text-slate-100 text-sm leading-relaxed"></p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/10">
+              <span class="text-[11px] text-slate-400">2027 Sky Lantern</span>
+              <button type="button" data-like-wish="${wish.id}" class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full transition-colors ${wish.liked ? "bg-rose-500/25 text-rose-200 border border-rose-400/40" : "bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10"}">
+                <span>&#10024;</span>
+                <span>${wish.likes}</span>
+              </button>
+            </div>
+          `;
+          card.querySelectorAll("span")[0].textContent = wish.tag;
+          card.querySelectorAll("span")[1].textContent = wish.author;
+          card.querySelector("p").textContent = wish.text;
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById("wishesGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-like-wish]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-like-wish");
+        const item = wallWishes.find((w) => w.id === id);
+        if (!item) return;
+        item.liked = !item.liked;
+        item.likes += item.liked ? 1 : -1;
+        saveStorage("ny2027_wishes", wallWishes);
+        renderWishes();
+      });
+
+      document.getElementById("lanternForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const author = document.getElementById("wishAuthor").value.trim() || "Anonymous";
+        const text = document.getElementById("wishText").value.trim();
+        const tag = document.getElementById("wishTag").value;
+        if (!text) return;
+
+        wallWishes.unshift({
+          id: "w_" + Date.now(),
+          author,
+          tag,
+          text,
+          likes: 1,
+          liked: true
+        });
+        saveStorage("ny2027_wishes", wallWishes);
+        renderWishes();
+
+        spawnFloatingLantern(text);
+        launchRocket();
+        playSparkleChime();
+        document.getElementById("wishText").value = "";
+        showToast("Your 2027 sky lantern has been released!");
+      });
+
+      // ==========================================
+      // 8. 2027 FORTUNE ORACLE
+      // ==========================================
+      let lastFortuneIdx = 0;
+      document.getElementById("fortuneOrbBtn").addEventListener("click", () => {
+        let nextIdx = Math.floor(Math.random() * FORTUNES.length);
+        if (nextIdx === lastFortuneIdx) nextIdx = (nextIdx + 1) % FORTUNES.length;
+        lastFortuneIdx = nextIdx;
+
+        const f = FORTUNES[nextIdx];
+        document.getElementById("fortuneWord").textContent = `Power Word: ${f.word}`;
+        document.getElementById("fortuneText").textContent = f.text;
+        document.getElementById("fortuneColor").textContent = `Lucky Shade: ${f.color}`;
+        document.getElementById("fortuneNum").textContent = `Lucky Number: ${f.num}`;
+
+        playSparkleChime();
+        if (typeof confetti === "function") {
+          confetti({
+            particleCount: 40,
+            spread: 55,
+            origin: { y: 0.72 },
+            colors: THEME_PALETTES[currentTheme]
+          });
+        }
+      });
+
+      // ==========================================
+      // 9. 2027 INTENTIONS BOARD
+      // ==========================================
+      function renderGoals() {
+        const list = document.getElementById("goalsList");
+        list.innerHTML = "";
+
+        let doneCount = 0;
+        goals.forEach((goal) => {
+          if (goal.done) doneCount++;
+          const li = document.createElement("li");
+          li.className = "flex items-center justify-between gap-3 rounded-xl bg-slate-950/55 border border-white/10 px-3.5 py-2.5";
+
+          const leftBtn = document.createElement("button");
+          leftBtn.type = "button";
+          leftBtn.setAttribute("data-toggle-goal", goal.id);
+          leftBtn.className = "flex items-center gap-3 text-left flex-1 min-w-0";
+          leftBtn.innerHTML = `
+            <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${goal.done ? "bg-amber-300 border-amber-300 text-slate-950" : "border-white/30 text-transparent"}">&#10003;</span>
+            <span class="text-sm truncate ${goal.done ? "line-through text-slate-400" : "text-slate-100"}"></span>
+          `;
+          leftBtn.querySelectorAll("span")[1].textContent = goal.text;
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.setAttribute("data-delete-goal", goal.id);
+          delBtn.setAttribute("aria-label", "Remove goal");
+          delBtn.className = "text-slate-500 hover:text-rose-400 transition-colors px-1 text-base leading-none";
+          delBtn.innerHTML = "&times;";
+
+          li.appendChild(leftBtn);
+          li.appendChild(delBtn);
+          list.appendChild(li);
+        });
+
+        const total = goals.length;
+        const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+        document.getElementById("goalProgressText").textContent = `${doneCount} / ${total} Committed`;
+        document.getElementById("goalProgressBar").style.width = `${pct}%`;
+      }
+
+      document.getElementById("goalsList").addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest("[data-toggle-goal]");
+        if (toggleBtn) {
+          const id = toggleBtn.getAttribute("data-toggle-goal");
+          const item = goals.find((g) => g.id === id);
+          if (item) {
+            item.done = !item.done;
+            saveStorage("ny2027_goals", goals);
+            renderGoals();
+            if (item.done) playSparkleChime();
+          }
+          return;
+        }
+        const delBtn = e.target.closest("[data-delete-goal]");
+        if (delBtn) {
+          const id = delBtn.getAttribute("data-delete-goal");
+          goals = goals.filter((g) => g.id !== id);
+          saveStorage("ny2027_goals", goals);
+          renderGoals();
+        }
+      });
+
+      document.getElementById("goalForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("goalInput");
+        const val = input.value.trim();
+        if (!val) return;
+        goals.unshift({ id: "g_" + Date.now(), text: val, done: false });
+        saveStorage("ny2027_goals", goals);
+        renderGoals();
+        input.value = "";
+        showToast("Added to your 2027 Intentions!");
+      });
+
+      // ==========================================
+      // 10. THEME, SOUND & FINALE CONTROLS
+      // ==========================================
+      document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentTheme = btn.getAttribute("data-set-theme");
+          document.body.setAttribute("data-theme", currentTheme);
+          document.querySelectorAll("[data-set-theme]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          launchRocket();
+        });
+      });
+
+      document.getElementById("soundToggleBtn").addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        const btn = document.getElementById("soundToggleBtn");
+        btn.setAttribute("aria-pressed", String(soundEnabled));
+        btn.innerHTML = soundEnabled
+          ? '<i data-lucide="volume-2" class="w-4 h-4 text-amber-300"></i>'
+          : '<i data-lucide="volume-x" class="w-4 h-4"></i>';
+        if (typeof lucide !== "undefined") lucide.createIcons();
+        if (soundEnabled) {
+          playSparkleChime();
+          showToast("Celebration sound enabled");
+        } else {
+          showToast("Sound muted");
+        }
+      });
+
+      document.getElementById("finaleBtn").addEventListener("click", triggerGrandFinale);
+      document.getElementById("footerFinaleBtn").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        triggerGrandFinale();
+      });
+
+      // ==========================================
+      // 11. INIT
+      // ==========================================
+      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("load", () => {
+        if (typeof lucide !== "undefined") lucide.createIcons();
+        resizeCanvas();
+        if (animId) cancelAnimationFrame(animId);
+        animateSky();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        renderWishes();
+        renderGoals();
+
+        // Opening celebratory salvo
+        setTimeout(() => launchRocket(cw * 0.28, ch * 0.24), 450);
+        setTimeout(() => launchRocket(cw * 0.72, ch * 0.22), 950);
+      });
+    })();
+  </script>
+</body>
+</html>
